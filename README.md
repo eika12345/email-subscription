@@ -4,7 +4,7 @@ A "coming soon" landing page with an email signup form. Visitors enter their add
 
 **[Live demo →](https://eika12345.github.io/email-subscription/)**
 
-The live demo runs in demo mode (see [Demo mode](#demo-mode)): it skips the server, so no emails are collected.
+The live demo runs in demo mode: it skips the server, so no emails are collected.
 
 ---
 
