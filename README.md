@@ -22,12 +22,6 @@ The live demo runs in demo mode: it skips the server, so no emails are collected
 
 ---
 
-### Testing your Brevo setup
-
-`test.js` sends one contact straight to Brevo, which is a quick way to check that your key and list ID work before involving the page. Fill in the key and list ID at the top, then run `node test.js`. Don't commit it with a real key in it.
-
----
-
 ## How it works
 
 1. The visitor enters an email address and presses **Notify Me**.
@@ -45,26 +39,6 @@ The live demo runs in demo mode: it skips the server, so no emails are collected
 4. If the server answers `{ "success": true }`, the visitor is sent to `success.html`.
 5. Otherwise an alert shows the `error` message, or "Something went wrong." if there isn't a plain-text one.
 6. If the server can't be reached at all, an alert asks the visitor to try again later.
-
-### API
-
-**`POST /api/subscribe`**
-
-Request body:
-
-```json
-{ "email": "someone@example.com" }
-```
-
-| Result                     | Status         | Body                                               |
-| -------------------------- | -------------- | -------------------------------------------------- |
-| Added to the list          | 200            | `{ "success": true, "data": ... }`                 |
-| No email in the request    | 400            | `{ "error": "Email is required." }`                |
-| Email already subscribed   | 400            | `{ "error": "This email is already subscribed." }` |
-| Brevo rejected the request | Brevo's status | `{ "error": ... }`                                 |
-| Server or network failure  | 500            | `{ "error": "..." }`                               |
-
-**`GET /`** is a health check that returns a plain-text message.
 
 ---
 
