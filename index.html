@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming Soon | EP.</title>
+  <link rel="icon" type="image/png" href="logo%20black.png">
+  <style>
+    @font-face {
+      font-family: NeueMontreal-Medium;
+      src: url(NeueMontreal-Medium.otf);
+      font-display: swap;
+    }
+
+    :root {
+      --page-bg: #e9e7e7;
+      --card-bg: #3a3535;
+      --panel: #2f2b2b;
+      --head-text: #3a3535;
+      --text: #D1CCCC;
+      --radius: 14px;
+      --card-border: 1px solid rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background:
+        linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .05)),
+        url(bg.jpg) center / cover no-repeat fixed;
+      font-family: NeueMontreal-Medium, system-ui, sans-serif;
+      color: var(--head-text);
+      margin: 0;
+      padding: 80px 20px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #logo {
+      display: block;
+      max-width: 150px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .wrap h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0 0 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .wrap p.sub {
+      max-width: 700px;
+      margin: 0 0 2rem;
+      text-align: center;
+      line-height: 1.6;
+      opacity: .75;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      color: var(--text);
+      border: var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 1.4rem 2rem;
+    }
+
+    .email-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .email-form label {
+      flex-basis: 100%;
+      font-size: .85em;
+      opacity: .85;
+    }
+
+    input[type="email"] {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 0.6rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      transition: all .3s ease;
+    }
+
+    input[type="email"]::placeholder {
+      color: var(--text);
+      opacity: .5;
+    }
+
+    input[type="email"]:focus-visible {
+      outline: none;
+      border-color: var(--text);
+      box-shadow: 0 4px 8px rgba(209, 204, 204, 0.25);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: var(--card-bg);
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--card-bg);
+      color: var(--text);
+      outline: none;
+      box-shadow: 0 4px 8px rgba(209, 204, 204, 0.25);
+    }
+
+    #demo-note {
+      margin: 12px 0 0;
+      font-size: .85em;
+      opacity: .75;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 50px 15px;
+      }
+
+      .wrap h1 {
+        font-size: 2rem;
+      }
+
+      .card {
+        padding: 1.2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img src="logo black.png" alt="My Logo" id="logo">
+    <h1>Something awesome is coming.</h1>
+    <p class="sub">A coming-soon page with a simple email signup. Enter your address, press Notify Me, and you'll be taken to a confirmation page once it's submitted.</p>
+    <p class="sub">(This one is a demo, enter any email and you'll be taken to a success page)</p>
+
+    <div class="card">
+      <form class="email-form" id="subscribe-form">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+        <button type="submit">Notify Me</button>
+      </form>
+      <p id="demo-note" hidden>Demo only: no emails are actually collected.</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("subscribe-form");
+
+    // Demo mode: GitHub Pages has no backend
+    const isDemo = location.hostname.endsWith("github.io");
+
+    if (isDemo) {
+      document.getElementById("demo-note").hidden = false;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (isDemo) {
+        window.location.href = "success.html";
+        return;
+      }
+
+      const email = document.getElementById("email").value;
+
+      try {
+        const response = await fetch("http://localhost:3000/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          window.location.href = "success.html";
+        } else {
+          const msg = typeof result.error === "string"
+            ? result.error
+            : "Something went wrong.";
+          alert(msg);
+        }
+      } catch (err) {
+        alert("Could not reach the server. Please try again later.");
+      }
+    });
+  </script>
+</body>
+</html>
