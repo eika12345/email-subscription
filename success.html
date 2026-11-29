@@ -2,98 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You | EP.</title>
+  <link rel="icon" type="image/png" href="logo%20black.png">
   <style>
-
     @font-face {
-        font-family: Nelsond;
-        src: url(Nelsond.ttf);
+      font-family: NeueMontreal-Medium;
+      src: url(NeueMontreal-Medium.otf);
+      font-display: swap;
     }
-    /* Reset + fonts */
+
+    :root {
+      --page-bg: #e9e7e7;
+      --head-text: #3a3535;
+    }
+
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
     }
-    body {
-      font-family: Nelsond;
-      background-image: url(background-image.jpg);
-       background-size: cover;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      text-align: center;
-      padding: 20px;
 
+    body {
+      background:
+        linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .05)),
+        url(bg.jpg) center / cover no-repeat fixed;
+      background-color: var(--page-bg);
+      font-family: NeueMontreal-Medium, system-ui, sans-serif;
+      color: var(--head-text);
+      margin: 0;
+      padding: 80px 20px;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .container {
-      max-width: 600px;
-    }
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 2rem;
-      font-weight: 700;
-    }
-    p {
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
-      color: #ffffff;
-    }
-    .email-form {
+
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
       display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
     }
-    input[type="email"] {
-      padding: 12px 15px;
-      border: none;
-      border-radius: 10px;
-      outline: none;
-      width: 250px;
-      font-size: 1rem;
-      font-family: Nelsond;
+
+    #logo {
+      display: block;
+      max-width: 150px;
+      margin: 0 auto 2rem auto;
     }
-    button {
-      padding: 12px 25px;
-      border: none;
-      border-radius: 10px;
-      background: #243c6b;
-      color: white;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.3s ease;
-      font-family: Nelsond;
+
+    .wrap h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0 0 1rem;
+      letter-spacing: -0.5px;
     }
-    button:hover {
-      background: #5d84bc;
-    }
-    .footer {
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      color: #ffffff;
+
+    .wrap p.sub {
+      max-width: 700px;
+      margin: 0;
+      text-align: center;
+      line-height: 1.6;
+      opacity: .75;
     }
 
     @media (max-width: 768px) {
-  body {
-    background-attachment: scroll;  /* disables fixed on mobile (prevents weird zoom/cutoff) */
-    background-size: cover;
-    background-position: center;
-  }
-}
+      body {
+        padding: 50px 15px;
+      }
+
+      .wrap h1 {
+        font-size: 2rem;
+      }
+    }
   </style>
 </head>
 <body>
-    <div class="container">
-  <h1>Thank you for subscribing!</h1>
-  <p>You will be the first to receive any updates.</p>
-  <div class="footer">
-      &copy; 2025 Erikas Petrauskas. All rights reserved (For portfolio, etc Upwork).
-    </div>
-  </div>
+  <div class="wrap">
+    <img src="logo black.png" alt="My Logo" id="logo">
+    <h1>Thank you for subscribing!</h1>
+    <p class="sub">You will be the first to receive any updates.</p>
   </div>
 </body>
 </html>
